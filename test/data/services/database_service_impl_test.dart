@@ -17,7 +17,7 @@ void main() {
       var providerContainer = ProviderContainer.test();
 
       // when
-      var read = await providerContainer.read(databaseProvider('songs_tamil').future);
+      var read = await providerContainer.read(databaseProvider('songs').future);
 
       // then
       expect(read.isOpen, true);

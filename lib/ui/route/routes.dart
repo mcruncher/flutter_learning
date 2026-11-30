@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:worship_songs/ui/views/lyrics_view.dart';
 import 'package:worship_songs/ui/views/settings_view.dart';
 import 'package:worship_songs/ui/views/song_database_gate_view.dart';
+import 'package:worship_songs/ui/views/song_database_view.dart';
 
 final route = GoRouter(
   routes: [
@@ -24,6 +25,11 @@ final route = GoRouter(
       path: "/settings",
       name: "Settings",
       builder: (context, state) => const SettingsView(),
+    ),
+    GoRoute(
+      path: "/song-database",
+      name: "Song Database",
+      builder: (context, state) => const SongDatabaseView(),
     ),
   ],
 );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:worship_songs/domain/models/song_database_metadata.dart';
+import 'package:worship_songs/ui/components/custom_card.dart';
 import 'package:worship_songs/ui/view_models/selected_song_database_view_model.dart';
 import 'package:worship_songs/ui/view_models/song_database_view_model.dart';
 
@@ -68,8 +69,7 @@ class SongDatabaseView extends ConsumerWidget {
     await ref
         .read(selectedSongDatabaseViewModelProvider.notifier)
         .onSelect(database.key);
-    if (context.mounted)
-      Navigator.of(context).popUntil((route) => route.isFirst);
+    if (context.mounted) Navigator.of(context).popUntil((route) => route.isFirst);
   }
 }
 
@@ -88,13 +88,14 @@ class _SongDatabaseCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Card(
+    return CustomCard(
       child: InkWell(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 8,
             children: [
               Row(
                 children: [
@@ -110,7 +111,6 @@ class _SongDatabaseCard extends StatelessWidget {
                     Icon(Icons.check_circle, color: theme.colorScheme.primary),
                 ],
               ),
-              const SizedBox(height: 8),
               Text(database.description, style: theme.textTheme.bodyMedium),
             ],
           ),

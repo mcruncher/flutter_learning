@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:worship_songs/data/utils/theme_icon_utils.dart';
 import 'package:worship_songs/ui/view_models/selected_song_database_view_model.dart';
 import 'package:worship_songs/ui/view_models/song_database_view_model.dart';
-import 'package:worship_songs/ui/views/song_database_view.dart';
-import 'package:worship_songs/data/utils/theme_icon_utils.dart';
 import 'package:worship_songs/utils/notifiers/theme_change_notifier.dart';
 
 class SettingsView extends ConsumerWidget {
@@ -64,11 +64,11 @@ class _DatabaseCard extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
         children: [
           _header(context),
           const SizedBox(height: 12),
           Text('Currently Selected', style: theme.textTheme.bodySmall),
-          const SizedBox(height: 8),
           _selectedDatabase(context),
         ],
       ),
@@ -85,12 +85,7 @@ class _DatabaseCard extends StatelessWidget {
           ),
         ),
         OutlinedButton(
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (BuildContext context) => const SongDatabaseView(),
-            ),
-          ),
+          onPressed: () => context.pushNamed("Song Database"),
           child: const Text('Configure'),
         ),
       ],
@@ -121,6 +116,7 @@ class _DatabaseCard extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 8,
       children: [
         Text(
           name ?? 'No database selected',
@@ -128,10 +124,7 @@ class _DatabaseCard extends StatelessWidget {
             fontWeight: FontWeight.bold,
           ),
         ),
-        if (language != null) ...[
-          const SizedBox(height: 4),
-          Text(language!, style: theme.textTheme.bodySmall),
-        ],
+        if (language != null) Text(language!, style: theme.textTheme.bodySmall),
       ],
     );
   }
