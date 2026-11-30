@@ -28,7 +28,6 @@ dependencies:
   hooks_riverpod: ^3.5.0
   material_hooks: ^0.1.0
   font_awesome_flutter: ^11.0.0
-  material_symbols_icons: ^4.2960.0
 
 dev_dependencies:
   flutter_test:
