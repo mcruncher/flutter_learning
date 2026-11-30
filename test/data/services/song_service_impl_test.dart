@@ -82,6 +82,7 @@ void main() {
           'songs',
           columns: captureAnyNamed("columns"),
           where: captureAnyNamed("where"),
+          whereArgs: captureAnyNamed("whereArgs"),
         ),
       ).thenAnswer(
         (_) async => [
