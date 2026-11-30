@@ -12,9 +12,11 @@ class SongSearchView extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     var searchController = useSearchController();
+    var themeData = Theme.of(context);
+
     var textStyle = TextStyle(
-      fontSize: Theme.of(context).textTheme.labelSmall?.fontSize,
-      color: Colors.grey,
+      fontSize: themeData.textTheme.labelSmall?.fontSize,
+      color: themeData.colorScheme.secondary,
     );
 
     return Padding(
@@ -22,9 +24,7 @@ class SongSearchView extends HookConsumerWidget {
       child: SearchAnchor.bar(
         barLeading: Icon(
           FontAwesomeIcons.magnifyingGlass.data,
-          color: Theme.of(context).brightness == Brightness.light
-              ? Colors.black38
-              : Colors.white38,
+          color: themeData.colorScheme.tertiary,
           size: 16,
         ),
         barElevation: const WidgetStatePropertyAll<double>(1.0),

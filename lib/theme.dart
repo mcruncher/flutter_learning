@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+
+final Color activeWhite = Colors.white70;
+final Color inactiveWhite = Colors.white60;
+
 final double _iconSize = 20;
 final double _dropdownRadius = 10;
 final Color _splashColor = Colors.grey.shade600;
@@ -16,6 +20,12 @@ ThemeData _buildTheme({required Brightness brightness}) => ThemeData(
   cardTheme: _cardThemeData(),
   appBarTheme: _appBarTheme(),
   splashColor: _splashColor,
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: Colors.white,
+    brightness: brightness,
+    secondary: Colors.grey,
+    tertiary: brightness == Brightness.light ? Colors.black38 : Colors.white38,
+  ),
 );
 
 IconThemeData _iconThemeData() => IconThemeData(size: _iconSize);
@@ -32,7 +42,10 @@ DropdownMenuThemeData _dropdownMenuThemeData() => DropdownMenuThemeData(
   ),
 );
 
-CardThemeData _cardThemeData() => CardThemeData(clipBehavior: Clip.hardEdge, surfaceTintColor: Colors.transparent);
+CardThemeData _cardThemeData() => CardThemeData(
+  clipBehavior: Clip.hardEdge,
+  surfaceTintColor: Colors.transparent,
+);
 
 AppBarTheme _appBarTheme() => AppBarTheme(
   scrolledUnderElevation: 0,
