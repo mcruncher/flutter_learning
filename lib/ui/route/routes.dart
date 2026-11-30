@@ -1,11 +1,9 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:worship_songs/ui/components/common_navigation_view.dart';
 import 'package:worship_songs/ui/views/lyrics_view.dart';
 import 'package:worship_songs/ui/views/settings_view.dart';
 import 'package:worship_songs/ui/views/song_list_view.dart';
-import 'package:worship_songs/ui/views/song_search_view.dart';
 
 final route = GoRouter(
   routes: [
