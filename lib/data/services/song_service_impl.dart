@@ -21,6 +21,7 @@ class SongServiceImpl implements SongService {
       (await _database).query(
         _tableName,
         columns: ["id", "title"],
-        where: "title like '%$name%'",
+        where: "title LIKE ?",
+        whereArgs: ['%$name%']
       );
 }
