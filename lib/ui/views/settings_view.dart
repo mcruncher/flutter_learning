@@ -1,15 +1,45 @@
 import 'package:flutter/material.dart';
-import 'package:worship_songs/utils/notifiers/theme_change_notifier.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:worship_songs/data/utils/theme_icon_utils.dart';
+import 'package:worship_songs/ui/view_models/selected_song_database_view_model.dart';
+import 'package:worship_songs/ui/view_models/song_database_view_model.dart';
+import 'package:worship_songs/utils/notifiers/theme_change_notifier.dart';
 
-class SettingsView extends StatelessWidget {
+class SettingsView extends ConsumerWidget {
   const SettingsView({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      spacing: 40,
-      children: [_createAppearanceLabel(), _AppearanceDropdown()],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selectedKey = ref
+        .watch(selectedSongDatabaseViewModelProvider)
+        .value;
+    final databases =
+        ref
+            .watch(songDatabaseViewModelProvider)
+            .value ?? const [];
+    final selected = databases
+        .where((database) => database.key == selectedKey)
+        .firstOrNull;
+
+    return Scaffold(
+      appBar: AppBar(leading: BackButton()),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: _DatabaseCard(
+              name: selected?.name,
+              language: selected?.language,
+            ),
+          ),
+          Row(
+            spacing: 40,
+            children: [_createAppearanceLabel(), _AppearanceDropdown()],
+          ),
+        ],
+      ),
     );
   }
 
@@ -17,6 +47,91 @@ class SettingsView extends StatelessWidget {
     padding: EdgeInsetsGeometry.symmetric(vertical: 10, horizontal: 30),
     child: Text("Appearance"),
   );
+}
+
+class _DatabaseCard extends StatelessWidget {
+  final String? name;
+  final String? language;
+
+  const _DatabaseCard({required this.name, required this.language});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
+        children: [
+          _header(context),
+          const SizedBox(height: 12),
+          Text('Currently Selected', style: theme.textTheme.bodySmall),
+          _selectedDatabase(context),
+        ],
+      ),
+    );
+  }
+
+  Widget _header(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            'Database',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+        OutlinedButton(
+          onPressed: () => context.pushNamed("Song Database"),
+          child: const Text('Configure'),
+        ),
+      ],
+    );
+  }
+
+  Widget _selectedDatabase(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          Expanded(child: _databaseDetails(context)),
+          if (name != null) Icon(Icons.check_circle_outline, color: theme.colorScheme.primary),
+        ],
+      ),
+    );
+  }
+
+  Widget _databaseDetails(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 8,
+      children: [
+        Text(
+          name ?? 'No database selected',
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        if (language != null) Text(language!, style: theme.textTheme.bodySmall),
+      ],
+    );
+  }
 }
 
 class _AppearanceDropdown extends StatelessWidget {
