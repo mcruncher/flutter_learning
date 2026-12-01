@@ -11,9 +11,13 @@ class SettingsView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedKey = ref.watch(selectedSongDatabaseViewModelProvider).value;
+    final selectedKey = ref
+        .watch(selectedSongDatabaseViewModelProvider)
+        .value;
     final databases =
-        ref.watch(songDatabaseViewModelProvider).value ?? const [];
+        ref
+            .watch(songDatabaseViewModelProvider)
+            .value ?? const [];
     final selected = databases
         .where((database) => database.key == selectedKey)
         .firstOrNull;
