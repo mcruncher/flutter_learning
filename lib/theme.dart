@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-
 final Color activeWhite = Colors.white70;
 final Color inactiveWhite = Colors.white60;
 
 final double _iconSize = 20;
-final double _dropdownRadius = 10;
+final double _dropdownRadius = 15;
 final Color _splashColor = Colors.grey.shade600;
 
 final ThemeData defaultLightTheme = _buildTheme(brightness: Brightness.light);

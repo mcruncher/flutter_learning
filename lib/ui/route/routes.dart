@@ -11,7 +11,11 @@ final route = GoRouter(
       path: "/",
       name: "Home",
       pageBuilder: (context, state) => CupertinoPage(
-        child: CommonNavigationView(path: "Home", child: const SongListView()),
+        child: CommonNavigationView(
+          path: "Home",
+          pageTitle: "Songs",
+          child: const SongListView(),
+        ),
       ),
 
       routes: [
@@ -31,7 +35,10 @@ final route = GoRouter(
       path: "/settings",
       name: "Settings",
       pageBuilder: (context, state) => CupertinoPage(
-        child: CommonNavigationView(path: "Settings", child: const SettingsView()),
+        child: CommonNavigationView(
+          path: "Settings",
+          child: const SettingsView(),
+        ),
       ),
     ),
   ],

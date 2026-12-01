@@ -15,7 +15,19 @@ class SongListView extends ConsumerWidget {
     var songsViewModelProvider = ref.watch(songListViewModelProvider);
 
     return songsViewModelProvider.when(
-      data: (data) => _listSongs(data),
+      data: (data) => NestedScrollView(
+        floatHeaderSlivers: true,
+        headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) =>
+            [
+              SliverAppBar(
+                toolbarHeight: 60,
+                title: SongSearchView(),
+                floating: true,
+                snap: true,
+              ),
+            ],
+        body: _listSongs(data),
+      ),
       error: (error, stackTrace) => Text("error $stackTrace"),
       loading: () => _skeletonView(),
     );
@@ -25,18 +37,9 @@ class SongListView extends ConsumerWidget {
     return ListView.builder(
       shrinkWrap: true,
       scrollDirection: Axis.vertical,
-      itemCount: data.length + 2,
-      itemBuilder: (context, index) {
-        Widget content;
-        if (index == 0) {
-          content = _pageTitle();
-        } else if (index == 1) {
-          content = const SongSearchView();
-        } else {
-          content = _CardView(song: data.elementAt(index - 2));
-        }
-        return _buildContent(content);
-      },
+      itemCount: data.length,
+      itemBuilder: (context, index) =>
+          _buildContent(_CardView(song: data.elementAt(index))),
     );
   }
 
