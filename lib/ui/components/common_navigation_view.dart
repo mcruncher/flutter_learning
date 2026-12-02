@@ -26,7 +26,7 @@ class CommonNavigationView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         toolbarHeight: 40,
-        title: Text(pageTitle ?? ""),
+        title: Center(child: Text(pageTitle ?? "")),
         backgroundColor: Colors.transparent,
       ),
       body: Stack(

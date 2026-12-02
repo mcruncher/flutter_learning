@@ -11,9 +11,12 @@ import 'song_repository_impl_test.mocks.dart';
 void main() {
   group("SongRepositoryImplTest", () {
     late MockSongService songService;
+    late SongRepositoryImpl songRepositoryImpl;
 
     setUp(() {
       songService = MockSongService();
+
+      songRepositoryImpl = SongRepositoryImpl(viewSongService: songService);
     });
 
     test("findAll", () async {
@@ -26,8 +29,6 @@ void main() {
           {"id": 4, "title": "baz song"},
         ],
       );
-
-      var songRepositoryImpl = SongRepositoryImpl(viewSongService: songService);
 
       // when
       var songs = await songRepositoryImpl.findAll();
@@ -51,8 +52,6 @@ void main() {
           {"id": 4, "title": "baz song"},
         ],
       );
-
-      var songRepositoryImpl = SongRepositoryImpl(viewSongService: songService);
 
       // when
       var songs = await songRepositoryImpl.findByName("song");

@@ -6,18 +6,18 @@ import 'package:worship_songs/utils/notifiers/theme_change_notifier.dart';
 
 void main() => runApp(ProviderScope(child: MyApp()));
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
+  Widget build(BuildContext context, WidgetRef ref) => ValueListenableBuilder(
     valueListenable: themeChangeNotifier,
     builder: (context, value, child) => MaterialApp.router(
       title: "Worship Song",
       theme: defaultLightTheme,
       darkTheme: defaultDarkTheme,
       themeMode: value,
-      routerConfig: route,
+      routerConfig: ref.watch(routerProvider),
     ),
   );
 }

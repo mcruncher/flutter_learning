@@ -6,7 +6,9 @@ import 'package:worship_songs/ui/view_models/selected_song_database_view_model.d
 import 'package:worship_songs/ui/view_models/song_database_view_model.dart';
 
 class SongDatabaseView extends ConsumerWidget {
-  const SongDatabaseView({super.key});
+  const SongDatabaseView({super.key, this.automaticallyImplyLeading});
+
+  final bool? automaticallyImplyLeading;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -14,7 +16,10 @@ class SongDatabaseView extends ConsumerWidget {
     final selectedKey = ref.watch(selectedSongDatabaseViewModelProvider).value;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Song Databases')),
+      appBar: AppBar(
+        automaticallyImplyLeading: automaticallyImplyLeading! ? false : true,
+        title: const Text('Song Databases'),
+      ),
       body: databasesAsync.when(
         data: (databases) {
           if (databases.isEmpty) {
@@ -69,7 +74,9 @@ class SongDatabaseView extends ConsumerWidget {
     await ref
         .read(selectedSongDatabaseViewModelProvider.notifier)
         .onSelect(database.key);
-    if (context.mounted) Navigator.of(context).popUntil((route) => route.isFirst);
+    if (context.mounted) {
+      Navigator.of(context).popUntil((route) => route.isFirst);
+    }
   }
 }
 
