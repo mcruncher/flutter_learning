@@ -11,35 +11,28 @@ class SettingsView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedKey = ref
-        .watch(selectedSongDatabaseViewModelProvider)
-        .value;
+    final selectedKey = ref.watch(selectedSongDatabaseViewModelProvider).value;
     final databases =
-        ref
-            .watch(songDatabaseViewModelProvider)
-            .value ?? const [];
+        ref.watch(songDatabaseViewModelProvider).value ?? const [];
     final selected = databases
         .where((database) => database.key == selectedKey)
         .firstOrNull;
 
-    return Scaffold(
-      appBar: AppBar(leading: BackButton()),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: _DatabaseCard(
-              name: selected?.name,
-              language: selected?.language,
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: _DatabaseCard(
+            name: selected?.name,
+            language: selected?.language,
           ),
-          Row(
-            spacing: 40,
-            children: [_createAppearanceLabel(), _AppearanceDropdown()],
-          ),
-        ],
-      ),
+        ),
+        Row(
+          spacing: 40,
+          children: [_createAppearanceLabel(), _AppearanceDropdown()],
+        ),
+      ],
     );
   }
 
@@ -89,7 +82,7 @@ class _DatabaseCard extends StatelessWidget {
           ),
         ),
         OutlinedButton(
-          onPressed: () => context.pushNamed("Song Database"),
+          onPressed: () => context.pushNamed("Database Configuration"),
           child: const Text('Configure'),
         ),
       ],
@@ -109,7 +102,8 @@ class _DatabaseCard extends StatelessWidget {
       child: Row(
         children: [
           Expanded(child: _databaseDetails(context)),
-          if (name != null) Icon(Icons.check_circle_outline, color: theme.colorScheme.primary),
+          if (name != null)
+            Icon(Icons.check_circle_outline, color: theme.colorScheme.primary),
         ],
       ),
     );
