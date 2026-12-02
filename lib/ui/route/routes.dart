@@ -46,6 +46,7 @@ GoRouter router(Ref ref) {
           ),
         ),
       ),
+
       GoRoute(
         path: "/configure-database",
         name: "Database Configuration",
