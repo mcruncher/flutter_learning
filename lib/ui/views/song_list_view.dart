@@ -21,7 +21,7 @@ class SongListView extends ConsumerWidget {
         floatHeaderSlivers: true,
         headerSliverBuilder: (BuildContext context, bool innerBoxIsScrolled) =>
             [
-              SliverAppBar(
+              const SliverAppBar(
                 toolbarHeight: 60,
                 title: SongSearchView(),
                 floating: true,
